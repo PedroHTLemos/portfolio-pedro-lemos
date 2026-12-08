@@ -9,6 +9,7 @@ import { Projects } from '@/sections/Projects'
 import { Experience } from '@/sections/Experience'
 import { Stack } from '@/sections/Stack'
 import { Others } from '@/sections/Others'
+import { Courses } from '@/sections/Courses'
 import { Contact } from '@/sections/Contact'
 import { Reveal } from '@/components/Reveal'
 
@@ -37,6 +38,9 @@ export function HomePage({ lang }: { lang: Lang }) {
       </Reveal>
       <Reveal>
         <Stack lang={lang} />
+      </Reveal>
+      <Reveal>
+        <Courses lang={lang} />
       </Reveal>
       <Reveal>
         <Others lang={lang} />

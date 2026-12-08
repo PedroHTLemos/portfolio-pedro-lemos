@@ -61,6 +61,13 @@ export function CaseStudyPage({ lang }: { lang: Lang }) {
           <h1 className="mt-3 font-sans tracking-[-0.03em] text-4xl font-semibold leading-tight text-fg md:text-5xl">{project.title}</h1>
           {project.note && <p className="mt-4 text-muted">{project.note}</p>}
           <ul className="mt-6 flex flex-wrap gap-x-5 gap-y-2 text-sm">
+            {project.liveUrl && (
+              <li>
+                <ExternalLink href={project.liveUrl} lang={lang} className="link">
+                  {t.projects.labels.live}
+                </ExternalLink>
+              </li>
+            )}
             {project.repoUrl && (
               <li>
                 <ExternalLink href={project.repoUrl} lang={lang} className="link">

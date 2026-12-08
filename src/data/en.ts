@@ -5,13 +5,14 @@ const ORKEST = 'https://github.com/PedroHTLemos/task-manager-api'
 const PEDIDOS = 'https://github.com/PedroHTLemos/api-pedidos-estoque-spring'
 const ASYNC = 'https://github.com/PedroHTLemos/async-task-hub'
 const GATEWAY = 'https://github.com/PedroHTLemos/api-gateway-rate-limit-cache'
+const RIDAR = 'https://github.com/PedroHTLemos/ridar'
 
 export const en: Messages = {
   lang: 'en',
   meta: {
     title: 'Pedro Torisu · Full Stack Developer focused on back-end',
     description:
-      'Pedro Torisu, Full Stack Developer focused on back-end. Projects with Node.js, TypeScript, Java, Python and React: Amillan, Orkest, Orders and Inventory API, AsyncTask Hub and API Gateway.',
+      'Pedro Torisu, Full Stack Developer focused on back-end. Projects with Node.js, TypeScript, Java, Python, React and generative AI: Amillan, RIdar, Orkest, Orders and Inventory API, AsyncTask Hub and API Gateway.',
     ogLocale: 'en_US',
   },
   nav: {
@@ -36,7 +37,7 @@ export const en: Messages = {
     name: site.name,
     role: 'Full Stack Developer focused on back-end',
     positioning:
-      'I design and maintain APIs and web systems in Node.js, TypeScript, Java and Python. My focus is integration tests against real databases, concurrency and failure handling.',
+      'I design and maintain APIs and web systems in Node.js, TypeScript, Java and Python, including generative AI and RAG applications. My focus is integration tests against real databases, concurrency, failure handling and evaluation with metrics.',
     seeking:
       'Open to roles as Full Stack Developer, Back-end Developer or Software Engineer (Junior or Mid-level).',
     ctaProjects: 'View projects',
@@ -51,7 +52,7 @@ export const en: Messages = {
     eyebrow: '01 · About',
     title: 'About',
     paragraphs: [
-      'I am a Full Stack Developer focused on back-end. I mainly work with Node.js, TypeScript and React, and use Python (FastAPI) and Java (Spring Boot) for back-end projects.',
+      'I am a Full Stack Developer focused on back-end. I mainly work with Node.js, TypeScript and React, and use Python (FastAPI) and Java (Spring Boot) for back-end projects, including generative AI and RAG applications.',
       'Since 2023 I have worked as a freelancer, building web systems for clients. I also maintain Amillan, an AI-powered trip planning SaaS that is in production, with users and published mobile apps.',
       'Before that, I worked at dti digital on Power Platform and REST APIs, and coordinated 32 web projects at Linked, the junior company of UFSJ.',
     ],
@@ -124,6 +125,135 @@ export const en: Messages = {
         liveUrl: 'https://amillan.com.br',
         appStoreUrl: 'https://apps.apple.com/br/app/amillan/id6824982310',
         playStoreUrl: 'https://play.google.com/store/apps/details?id=br.com.amillan',
+      },
+      {
+        slug: 'ridar',
+        status: 'portfolio',
+        title: 'RIdar',
+        period: 'Dec/2026',
+        problem:
+          'Quarterly earnings releases are long PDFs with gridless tables, and an answer about them is only useful if it shows where each number came from.',
+        built:
+          'A RAG assistant over the earnings releases of WEG, Magazine Luiza, Itaú Unibanco and Petrobras (Brazilian listed companies). PDF ingestion with docling, vector search with pgvector and answers that cite company, quarter and page. When the information is not in the base, it refuses and states why. Public demo with a React front-end.',
+        decision:
+          'The API checks every citation against the excerpts sent to the model, and refuses before any paid call when the company or the quarter is not in the base. Hybrid search was measured and not adopted: it gained 1 item and doubled latency.',
+        metric: {
+          value: '26/26',
+          label: 'answers with the correct value cited, in a 40-question evaluation',
+          sourceLabel: 'RIdar README, Evaluation section (Portuguese)',
+          sourceHref: `${RIDAR}#avaliação`,
+        },
+        stack: [
+          'Python 3.12',
+          'FastAPI',
+          'PostgreSQL',
+          'pgvector',
+          'SQLAlchemy',
+          'Alembic',
+          'Gemini (embeddings)',
+          'DeepSeek',
+          'docling',
+          'React',
+          'TypeScript',
+          'Tailwind CSS',
+          'Pytest',
+          'Vitest',
+          'Testcontainers',
+          'Vercel',
+        ],
+        note: 'Portfolio project. Not investment advice. The interface and the documents are in Portuguese.',
+        repoUrl: RIDAR,
+        readmeUrl: `${RIDAR}#avaliação`,
+        liveUrl: 'https://ridar-demo.vercel.app',
+        caseStudy: {
+          problem:
+            'Readers of an earnings release look for specific numbers in PDFs that run to dozens of pages, with tables that have no grid lines. An LLM-generated answer is only useful if every number comes with its source page, if the answer does no math the release does not publish, and if the system refuses when the information is not in the base.',
+          decisions: [
+            {
+              title: 'Early refusal before any paid call',
+              text: 'A company outside the base (one of the 76 in the Ibovespa index), a missing quarter or a request for an opinion is refused before embedding and generation, each with its own reason. Refusals for companies cost no LLM call.',
+            },
+            {
+              title: 'Citations validated by the API',
+              text: 'The model answers in JSON with [n] markers. The API checks each marker against the excerpts it sent and drops the ones that do not exist. If no valid citation is left, the answer becomes a refusal.',
+            },
+            {
+              title: 'Comparisons per side, with no math done',
+              text: 'Each side of a comparison (company x quarter, up to 4) gets its own filtered search. A variation only appears if a cited excerpt publishes it, and the code never computes a difference or a percentage.',
+            },
+            {
+              title: 'Hybrid search measured and not adopted',
+              text: 'Vector, full-text and hybrid search (RRF fusion) were measured on the same set. Hybrid got 25 of 26 against 24 of 26, with p50 latency of 6.3 to 7.3 ms against 3.4 ms. Search stayed vector-only.',
+            },
+            {
+              title: 'Demo budget with worst-case reservation',
+              text: 'Before each DeepSeek call, the API reserves the estimated input and the maximum output. If the total would pass the cap, the question is refused. The demo also has a per-IP limit and a daily cap.',
+            },
+            {
+              title: 'Evaluation with a deterministic checker and a judge',
+              text: 'A parser decides the value, scale and sign of each number. The judge (deepseek-v4-pro) only steps in when the parser cannot decide, and to measure faithfulness to the cited excerpts.',
+            },
+          ],
+          numbers: [
+            {
+              value: '26/26',
+              label: 'answers with the correct value cited, in 40 hand-reviewed questions',
+              sourceLabel: 'RIdar README, Evaluation section (Portuguese)',
+              sourceHref: `${RIDAR}#avaliação`,
+            },
+            {
+              value: '14/14',
+              label: 'refusals with the right reason. Those for companies outside the base make no LLM call',
+              sourceLabel: 'RIdar README, decision 3 (Portuguese)',
+              sourceHref: `${RIDAR}#3-recusa-antecipada-antes-de-qualquer-chamada-paga`,
+            },
+            {
+              value: '22/22',
+              label: 'comparison parts with the correct value cited (before the per-side redesign, 15 of 21)',
+              sourceLabel: 'RIdar README, decision 5 (Portuguese)',
+              sourceHref: `${RIDAR}#5-perguntas-comparativas-por-lado-sem-conta-feita`,
+            },
+            {
+              value: '578',
+              label: 'tests: 483 on the back-end, with integration against real Postgres via Testcontainers, and 95 on the front-end',
+              sourceLabel: 'RIdar README, Tests section (Portuguese)',
+              sourceHref: `${RIDAR}#testes`,
+            },
+          ],
+          evidence: [
+            {
+              type: 'image',
+              src: '/projetos/ridar/comparacao.png',
+              alt: 'Comparison of WEG net revenue between 2Q26 and 3Q26, with the published variation and the sources for each side',
+              caption: 'Quarter-over-quarter comparison. The 7.1% variation comes from an excerpt of the release, not from a calculation.',
+            },
+            {
+              type: 'image',
+              src: '/projetos/ridar/recusa.png',
+              alt: 'A question refused by RIdar, with the refusal reason and the similarity log',
+              caption: 'Refusal with an explicit reason when the base does not support an answer.',
+            },
+            {
+              type: 'flow',
+              title: 'Path of a question',
+              steps: [
+                'POST /ask: per-IP limit and answer cache',
+                'Company or quarter outside the base: refusal before any provider',
+                'Question embedding with Gemini and search for the 8 closest excerpts in pgvector',
+                'First excerpt below 0.68 similarity: refusal without calling the LLM',
+                'Worst-case budget reservation and generation with DeepSeek',
+                'The API validates the citations and returns the answer with its sources',
+              ],
+            },
+          ],
+          limitations: [
+            'The evaluation set is small: 40 questions and 12 comparisons. One item is worth about 4 percentage points.',
+            'The judge is from the same model family as the generator (DeepSeek) and is unstable: the same answer got different verdicts in two runs.',
+            'One Petrobras table excerpt falls outside the top 8 of the search, and hybrid search does not fix that case.',
+            'The per-IP limit lives in the memory of each function instance. The daily cap and the budget apply to all instances, because they are in the database.',
+            'For Itaú, only pages 1 to 33 of the release are in the base, to fit the free embedding quota.',
+          ],
+        },
       },
       {
         slug: 'orkest',
@@ -496,7 +626,13 @@ export const en: Messages = {
               sourceHref: `${GATEWAY}#5-cache-aside-com-proteção-contra-stampede`,
             },
             {
-              value: '38',
+              value: '~40×',
+              label: 'faster on a cache HIT than at the origin (p95 of ~11 ms against ~469 ms, median of 3 k6 runs)',
+              sourceLabel: 'API Gateway README, Load tests section',
+              sourceHref: `${GATEWAY}#testes-de-carga`,
+            },
+            {
+              value: '41',
               label: 'automated tests, using fakeredis (no real Redis)',
               sourceLabel: 'API Gateway README, Tests section',
               sourceHref: `${GATEWAY}#testes`,
@@ -521,7 +657,8 @@ export const en: Messages = {
             'Without Redis, the routes that go through the limiters respond 500. There is no fallback.',
             'Rate limiting uses the connection IP. Behind a proxy, all clients share the same IP.',
             'Demo keys are in the code, with no environment variable.',
-            'Tests run with fakeredis, not a real Redis. The k6 numbers come from an earlier measurement and are not presented here.',
+            'Tests run with fakeredis, not a real Redis.',
+            'The load numbers were measured on a single local machine, in three runs.',
           ],
         },
       },
@@ -581,14 +718,24 @@ export const en: Messages = {
         ],
       },
       {
-        id: 'linked',
-        period: 'Aug/2019 to Jan/2022',
+        id: 'linked-diretor',
+        period: 'Jan/2021 to Jan/2022',
         role: 'Projects Director',
         company: 'Linked, the junior company of UFSJ',
         points: [
           'Delivery coordination for 32 web projects (React, JavaScript, HTML, CSS and REST APIs), with teams of up to 6 developers.',
           'A component and Clean Code standard in React: onboarding of new members dropped from 3 weeks to 5 days.',
           'Technical interface with clients, turning business requirements into viable solutions and prioritizing delivery by impact.',
+        ],
+      },
+      {
+        id: 'linked-membro',
+        period: 'Aug/2019 to Jan/2021',
+        role: 'Front-end Developer, Projects team',
+        company: 'Linked, the junior company of UFSJ',
+        points: [
+          'Institutional websites and web systems with React, JavaScript, HTML and CSS.',
+          'Reusable React components and participation in requirements gathering with clients.',
         ],
       },
     ],
@@ -607,21 +754,53 @@ export const en: Messages = {
       used: [
         { label: 'Back-end', items: ['Node.js', 'TypeScript', 'Express', 'Zod', 'Python', 'FastAPI', 'Celery', 'Java', 'Spring Boot'] },
         { label: 'Front-end', items: ['React', 'Next.js', 'Vite', 'Angular', 'JavaScript', 'TanStack Query', 'Zustand', 'Tailwind CSS', 'Capacitor'] },
-        { label: 'Databases', items: ['PostgreSQL', 'PostGIS', 'Prisma', 'Supabase', 'SQL Server', 'MySQL', 'Redis'] },
+        { label: 'Databases', items: ['PostgreSQL', 'PostGIS', 'pgvector', 'Prisma', 'SQLAlchemy', 'Supabase', 'SQL Server', 'MySQL', 'Redis'] },
         { label: 'Migrations', items: ['Flyway', 'Alembic'] },
         { label: 'Testing', items: ['Vitest', 'Jest', 'Supertest', 'Pytest', 'JUnit and MockMvc', 'Testcontainers', 'k6'] },
         { label: 'DevOps and hosting', items: ['Docker', 'GitHub Actions', 'Render', 'Vercel', 'Cloudflare Pages'] },
-        { label: 'AI and maps', items: ['Gemini (Vertex AI)', 'OpenAI API', 'DeepSeek API', 'OSRM', 'Leaflet', 'Nominatim'] },
+        { label: 'AI and maps', items: ['Gemini (Vertex AI)', 'OpenAI API', 'DeepSeek API', 'RAG', 'Embeddings', 'OSRM', 'Leaflet', 'Nominatim'] },
         { label: 'Integrations', items: ['Stripe', 'Resend', 'Sentry'] },
         { label: 'Power Platform', items: ['Power Apps', 'Power Automate', 'Power BI', 'Power Fx'] },
       ],
-      known: { label: 'Also familiar with', items: ['NestJS', 'MongoDB'] },
+      known: { label: 'Also familiar with', items: ['NestJS', 'Fastify', 'Drizzle ORM', 'MongoDB'] },
       academic: { label: 'Academic use', items: ['Django'] },
       studying: { label: 'Studying', items: ['AWS Lambda'] },
     },
   },
+  courses: {
+    eyebrow: '05 · Courses',
+    title: 'Courses and certificates',
+    intro: 'Completed courses with a certificate. They are listed as study, not as professional experience.',
+    certificateCta: 'View certificate',
+    items: [
+      {
+        title: 'Node.js Profissional (Professional Node.js)',
+        institution: 'Faculdade de Tecnologia Rocketseat',
+        kind: 'Extension course, 19h',
+        date: 'Dec/2026',
+        topics: ['TypeScript', 'Fastify', 'Zod', 'Drizzle ORM', 'PostgreSQL', 'Unit, integration and E2E tests', 'JWT and RBAC', 'Docker', 'CI/CD with GitHub Actions'],
+        certificateUrl: 'https://app.rocketseat.com.br/certificates/c1a590b0-aed9-49d3-b6b2-de69f9316ee8',
+      },
+      {
+        title: 'Criação de Agentes de IA do Zero (Building AI Agents from Scratch)',
+        institution: 'Faculdade de Tecnologia Rocketseat',
+        kind: 'Extension course, 11h',
+        date: 'Dec/2026',
+        topics: ['ReAct agents', 'Function calling', 'Gemini (Google GenAI)', 'MCP (Model Context Protocol)', 'LangGraph', 'LangChain', 'Multi-agent systems', 'TypeScript', 'Zod'],
+        certificateUrl: 'https://app.rocketseat.com.br/certificates/ab946c89-db55-4248-98a4-21cffe38570e',
+      },
+      {
+        title: 'REST APIs com Python e Flask (REST APIs with Python and Flask)',
+        institution: 'Udemy',
+        kind: 'Online course',
+        date: 'Nov/2026',
+        topics: ['Python', 'Flask-RESTful', 'REST APIs', 'Authentication', 'SQLAlchemy', 'PostgreSQL', 'MySQL', 'Postman', 'Linux deployment (AWS and Google Cloud)'],
+        certificateUrl: 'https://www.udemy.com/certificate/UC-d297e1fa-e19f-4296-8ba2-1e9d47adcb28/',
+      },
+    ],
+  },
   others: {
-    eyebrow: '05 · Other projects',
+    eyebrow: '06 · Other projects',
     title: 'Other projects',
     intro: 'Projects with a private repository or outside the sections above.',
     items: [
@@ -634,7 +813,7 @@ export const en: Messages = {
     ],
   },
   contact: {
-    eyebrow: '06 · Contact',
+    eyebrow: '07 · Contact',
     title: "Let's talk",
     intro: 'If you want to talk about a role or a project, write by email or on LinkedIn.',
     labels: { email: 'Email', linkedin: 'LinkedIn', github: 'GitHub', location: 'Location' },

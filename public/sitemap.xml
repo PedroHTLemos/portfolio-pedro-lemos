@@ -11,6 +11,16 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://portfolio-pedro-lemos.vercel.app/en" />
   </url>
   <url>
+    <loc>https://portfolio-pedro-lemos.vercel.app/projetos/ridar</loc>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://portfolio-pedro-lemos.vercel.app/projetos/ridar" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://portfolio-pedro-lemos.vercel.app/en/projetos/ridar" />
+  </url>
+  <url>
+    <loc>https://portfolio-pedro-lemos.vercel.app/en/projetos/ridar</loc>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://portfolio-pedro-lemos.vercel.app/projetos/ridar" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://portfolio-pedro-lemos.vercel.app/en/projetos/ridar" />
+  </url>
+  <url>
     <loc>https://portfolio-pedro-lemos.vercel.app/projetos/orkest</loc>
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://portfolio-pedro-lemos.vercel.app/projetos/orkest" />
     <xhtml:link rel="alternate" hreflang="en" href="https://portfolio-pedro-lemos.vercel.app/en/projetos/orkest" />
