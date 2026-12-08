@@ -3,7 +3,7 @@ import type { Lang } from '@/data/types'
 import { messages, site } from '@/data'
 import { GithubIcon, LinkedinIcon } from '@/components/Icons'
 
-const HIGHLIGHT_SLUGS = ['api-pedidos-estoque', 'async-task-hub', 'orkest']
+const HIGHLIGHT_SLUGS = ['ridar', 'api-pedidos-estoque', 'async-task-hub']
 const GRADIENT_TEXT = {
   backgroundImage: 'linear-gradient(90deg, #C084FC, #F472B6)',
   WebkitBackgroundClip: 'text',

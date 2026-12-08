@@ -65,6 +65,16 @@ export interface Stack {
   studying: StackGroup
 }
 
+export interface Course {
+  title: string
+  institution: string
+  /** Tipo e carga horária, ex.: "Curso de extensão, 19h". Vazio quando não há certificado com carga. */
+  kind: string
+  date: string
+  /** Conteúdos principais, só quando confirmados pelo certificado */
+  topics?: string[]
+}
+
 export interface OtherProject {
   title: string
   description: string
@@ -137,6 +147,12 @@ export interface Messages {
     intro: string
     groups: Stack
     labels: { used: string; known: string; academic: string; studying: string }
+  }
+  courses: {
+    eyebrow: string
+    title: string
+    intro: string
+    items: Course[]
   }
   others: {
     eyebrow: string
