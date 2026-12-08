@@ -1,6 +1,7 @@
 import type { Lang } from '@/data/types'
 import { messages } from '@/data'
 import { SectionTitle } from '@/components/SectionTitle'
+import { ExternalLink } from '@/components/ExternalLink'
 
 export function Courses({ lang }: { lang: Lang }) {
   const t = messages[lang].courses
@@ -26,6 +27,13 @@ export function Courses({ lang }: { lang: Lang }) {
                   </li>
                 ))}
               </ul>
+            )}
+            {course.certificateUrl && (
+              <p className="mt-4 text-sm">
+                <ExternalLink href={course.certificateUrl} lang={lang} className="link">
+                  {t.certificateCta} ↗
+                </ExternalLink>
+              </p>
             )}
           </li>
         ))}

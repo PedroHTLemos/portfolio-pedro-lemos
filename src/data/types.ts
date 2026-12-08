@@ -73,6 +73,8 @@ export interface Course {
   date: string
   /** Conteúdos principais, só quando confirmados pelo certificado */
   topics?: string[]
+  /** Link público de verificação do certificado */
+  certificateUrl?: string
 }
 
 export interface OtherProject {
@@ -152,6 +154,7 @@ export interface Messages {
     eyebrow: string
     title: string
     intro: string
+    certificateCta: string
     items: Course[]
   }
   others: {

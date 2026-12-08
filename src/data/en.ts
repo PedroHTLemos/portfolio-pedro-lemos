@@ -771,6 +771,7 @@ export const en: Messages = {
     eyebrow: '05 · Courses',
     title: 'Courses and certificates',
     intro: 'Completed courses with a certificate. They are listed as study, not as professional experience.',
+    certificateCta: 'View certificate',
     items: [
       {
         title: 'Node.js Profissional (Professional Node.js)',
@@ -778,18 +779,23 @@ export const en: Messages = {
         kind: 'Extension course, 19h',
         date: 'Dec/2026',
         topics: ['TypeScript', 'Fastify', 'Zod', 'Drizzle ORM', 'PostgreSQL', 'Unit, integration and E2E tests', 'JWT and RBAC', 'Docker', 'CI/CD with GitHub Actions'],
+        certificateUrl: 'https://app.rocketseat.com.br/certificates/c1a590b0-aed9-49d3-b6b2-de69f9316ee8',
       },
       {
         title: 'Criação de Agentes de IA do Zero (Building AI Agents from Scratch)',
         institution: 'Faculdade de Tecnologia Rocketseat',
         kind: 'Extension course, 11h',
         date: 'Dec/2026',
+        topics: ['ReAct agents', 'Function calling', 'Gemini (Google GenAI)', 'MCP (Model Context Protocol)', 'LangGraph', 'LangChain', 'Multi-agent systems', 'TypeScript', 'Zod'],
+        certificateUrl: 'https://app.rocketseat.com.br/certificates/ab946c89-db55-4248-98a4-21cffe38570e',
       },
       {
         title: 'REST APIs com Python e Flask (REST APIs with Python and Flask)',
         institution: 'Udemy',
         kind: 'Online course',
         date: 'Nov/2026',
+        topics: ['Python', 'Flask-RESTful', 'REST APIs', 'Authentication', 'SQLAlchemy', 'PostgreSQL', 'MySQL', 'Postman', 'Linux deployment (AWS and Google Cloud)'],
+        certificateUrl: 'https://www.udemy.com/certificate/UC-d297e1fa-e19f-4296-8ba2-1e9d47adcb28/',
       },
     ],
   },
