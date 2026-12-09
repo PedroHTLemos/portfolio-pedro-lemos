@@ -1,6 +1,6 @@
 /** Dados compartilhados entre os idiomas. Textos traduzíveis ficam em pt.ts e en.ts. */
 export const site = {
-  url: 'https://portfolio-pedro-lemos.vercel.app',
+  url: 'https://pedrotorisu.com.br',
   name: 'Pedro Torisu',
   fullName: 'Pedro Henrique Torisu Lemos',
   email: 'pedrohenriquetlemos@gmail.com',
