@@ -40,7 +40,7 @@ export function useSeo({ lang, title, description, ptPath }: SeoInput) {
     const enPath = ptPath === '/' ? '/en' : `/en${ptPath}`
     const currentPath = lang === 'pt' ? ptPath : enPath
     const url = `${site.url}${currentPath}`
-    const image = `${site.url}/og.png`
+    const image = `${site.url}/og-preview.png`
     const ogLocale = lang === 'pt' ? 'pt_BR' : 'en_US'
 
     document.title = title
