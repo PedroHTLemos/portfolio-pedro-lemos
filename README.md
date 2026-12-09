@@ -6,7 +6,7 @@ Site pessoal com meus projetos, experiência, stack e cursos, em português e in
 
 > Este repositório é público para consulta do código. O conteúdo e o design são pessoais e não estão licenciados para reuso. Veja [Direitos autorais](#direitos-autorais).
 
-![Prévia do portfólio de Pedro Torisu](public/og.png)
+![Prévia do portfólio de Pedro Torisu](public/og-preview.png)
 
 ## Destaques
 
@@ -47,7 +47,7 @@ src/
 └── hooks/        Tema, SEO, seção ativa no menu e estado de rolagem
 public/
 ├── projetos/     Prints usados nos estudos de caso
-└── og.png, sitemap.xml, robots.txt
+└── og-preview.png, sitemap.xml, robots.txt
 ```
 
 ## Decisões técnicas
