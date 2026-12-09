@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://portfolio-pedro-lemos.vercel.app/sitemap.xml
+Sitemap: https://pedrotorisu.com.br/sitemap.xml
