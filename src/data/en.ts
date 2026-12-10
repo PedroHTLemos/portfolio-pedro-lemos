@@ -258,17 +258,16 @@ export const en: Messages = {
       {
         slug: 'orkest',
         status: 'portfolio',
-        title: 'Orkest',
-        period: 'Since Apr/2026',
-        problem:
-          'Small teams need to control who can create, edit and delete tasks inside each workspace.',
+        title: 'Orkest: team task manager',
+        period: 'Apr/2026 to Dec/2026',
+        problem: 'Small teams need to control who can create, edit and delete tasks in each workspace.',
         built:
-          'A task manager with Kanban boards, workspaces and role-based permissions (ADMIN and MEMBER). API in Express, TypeScript and Prisma on PostgreSQL. Front-end in React with TanStack Query and drag and drop.',
+          'Kanban with workspaces and ADMIN and MEMBER roles. API with 118 tests, most of them integration tests against a real PostgreSQL, a front end with 41 tests, and a public demo that resets daily.',
         decision:
-          'Refresh token rotation: each renewal stores a new token and deletes the used one. Concurrent requests share a single renewal in the Axios interceptor.',
+          '5 bugs found by the tests and fixed · 15 documented technical decisions',
         metric: {
-          value: '65',
-          label: 'integration tests against a real PostgreSQL 16',
+          value: '118',
+          label: 'API tests, most of them integration tests against a real PostgreSQL',
           sourceLabel: 'Orkest README, Tests section',
           sourceHref: `${ORKEST}#testes`,
         },
@@ -283,14 +282,18 @@ export const en: Messages = {
           'JWT',
           'Jest',
           'Supertest',
+          'Vitest',
+          'MSW',
           'GitHub Actions',
+          'Vercel',
+          'Neon',
         ],
-        note: 'Runs locally, with no public deploy.',
         repoUrl: ORKEST,
         readmeUrl: `${ORKEST}#orkest`,
+        liveUrl: 'https://orkest-demo.vercel.app',
         caseStudy: {
           problem:
-            'Small teams need to control who can create, edit and delete tasks inside each workspace. The project runs locally, with no public deploy, and was written to exercise permissions, authentication and integration tests.',
+            'Small teams need to control who can create, edit and delete tasks in each workspace. Then that API had to go on the internet, behind a public demo anyone can open.',
           decisions: [
             {
               title: 'Refresh token rotation',
@@ -312,17 +315,43 @@ export const en: Messages = {
               title: 'Refresh queue in the Axios interceptor',
               text: 'The dashboard and AuthProvider fired two refreshes with the same token, and the second one logged the user out. The pending renewal is now shared.',
             },
+            {
+              title: 'CORS with an exact origin list',
+              text: 'Only the origins listed in CORS_ORIGINS can call the API. The old rule, which accepted any *.vercel.app, was dropped. No credentials, because the tokens travel in the Authorization header.',
+            },
+            {
+              title: 'Zod validation on the remaining routes',
+              text: 'Registration, workspace creation and renaming, member invites and role changes now use zod schemas, in addition to tasks. A wrong type returns 400, where it used to return 500.',
+            },
+            {
+              title: 'Login and registration attempt limit',
+              text: '10 failed attempts in 15 min, per instance. Successful logins do not count toward the limit.',
+            },
+            {
+              title: 'Registration closed by an environment variable',
+              text: 'With REGISTRATION_ENABLED=false, POST /auth/register returns 403 and creates no user. The demo has registration closed.',
+            },
+            {
+              title: 'Daily reset with a database name guard',
+              text: 'The seed only runs against a database whose name ends in _demo. A script checks this before the reset and never prints the URL.',
+            },
           ],
           numbers: [
             {
-              value: '65',
-              label: 'integration tests, no Prisma mocks, running in CI on Node 20 and 22',
+              value: '118',
+              label: 'API tests, most of them integration tests against a real PostgreSQL, with no Prisma mock',
               sourceLabel: 'Orkest README, Tests section',
               sourceHref: `${ORKEST}#testes`,
             },
             {
-              value: '4',
-              label: 'bugs found by the tests and fixed (validation, integrity and a 500 on invalid status)',
+              value: '41',
+              label: 'front-end tests, with Vitest, Testing Library and MSW',
+              sourceLabel: 'Orkest README, Tests section',
+              sourceHref: `${ORKEST}#testes`,
+            },
+            {
+              value: '5',
+              label: 'bugs found by the tests and fixed, including a login 401 that redirected the screen and wiped the error message',
               sourceLabel: 'Orkest README, Bugs found by the tests',
               sourceHref: `${ORKEST}#bugs-encontrados-pelos-testes`,
             },
@@ -352,12 +381,12 @@ export const en: Messages = {
             },
           ],
           limitations: [
-            'Access and refresh tokens live in localStorage, so any script on the page can read them.',
-            'No limit on login attempts.',
+            'Access and refresh tokens live in localStorage, so any script running on the page can read them.',
             'Logout does not revoke the access token, which stays valid for up to 15 minutes.',
-            'Zod validation covers only tasks. Registration, workspace creation and member invites return 500 on the wrong type.',
+            'The rate limit lives in memory, per instance. With several active instances, the effective limit is higher than 10 attempts per 15 min.',
+            'Neon cold start: on the free plan, the database goes to sleep when idle, and the first request after a quiet period takes longer.',
             'The task list has no pagination.',
-            'The front-end has no assignee selector and no members screen: these flows exist only in the API. The front-end has no automated tests.',
+            'The front-end has no assignee selector and no members screen: these flows exist only in the API.',
           ],
         },
       },
