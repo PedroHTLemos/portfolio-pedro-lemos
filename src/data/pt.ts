@@ -258,17 +258,16 @@ export const pt: Messages = {
       {
         slug: 'orkest',
         status: 'portfolio',
-        title: 'Orkest',
-        period: 'Abr/2026',
-        problem:
-          'Times pequenos precisam controlar quem pode criar, editar e excluir tarefas dentro de cada workspace.',
+        title: 'Orkest: gerenciador de tarefas por equipe',
+        period: 'Abr/2026 a Dez/2026',
+        problem: 'Times pequenos precisam controlar quem cria, edita e exclui tarefas em cada workspace.',
         built:
-          'Gerenciador de tarefas com Kanban, workspaces e permissões por papel (ADMIN e MEMBER). API em Express, TypeScript e Prisma com PostgreSQL. Front-end em React com TanStack Query e drag and drop.',
+          'Kanban com workspaces e papéis de ADMIN e MEMBER. API com 118 testes, a maior parte de integração contra PostgreSQL real, front com 41 testes, e demo pública com reset diário.',
         decision:
-          'Rotação de refresh token: cada renovação grava um token novo e apaga o usado. Requisições concorrentes compartilham uma única renovação no interceptor do Axios.',
+          '5 bugs encontrados pelos testes e corrigidos · 15 decisões técnicas documentadas',
         metric: {
-          value: '65',
-          label: 'testes de integração contra PostgreSQL 16 real',
+          value: '118',
+          label: 'testes na API, a maior parte de integração contra PostgreSQL real',
           sourceLabel: 'README do Orkest, seção Testes',
           sourceHref: `${ORKEST}#testes`,
         },
@@ -283,14 +282,18 @@ export const pt: Messages = {
           'JWT',
           'Jest',
           'Supertest',
+          'Vitest',
+          'MSW',
           'GitHub Actions',
+          'Vercel',
+          'Neon',
         ],
-        note: 'Executado localmente, sem deploy público.',
         repoUrl: ORKEST,
         readmeUrl: `${ORKEST}#orkest`,
+        liveUrl: 'https://orkest-demo.vercel.app',
         caseStudy: {
           problem:
-            'Times pequenos precisam controlar quem pode criar, editar e excluir tarefas dentro de cada workspace. O projeto roda localmente, sem deploy público, e foi escrito para exercitar permissões, autenticação e testes de integração.',
+            'Times pequenos precisam controlar quem cria, edita e exclui tarefas em cada workspace. Depois, essa API precisou ir para a internet, numa demo que qualquer pessoa pode abrir.',
           decisions: [
             {
               title: 'Rotação de refresh token',
@@ -312,17 +315,43 @@ export const pt: Messages = {
               title: 'Fila de refresh no interceptor do Axios',
               text: 'Dashboard e AuthProvider disparavam dois refresh com o mesmo token, e o segundo derrubava a sessão. A renovação em andamento agora é compartilhada.',
             },
+            {
+              title: 'CORS com lista exata de origens',
+              text: 'Só as origens listadas em CORS_ORIGINS podem chamar a API. A regra antiga, que aceitava qualquer *.vercel.app, foi descartada. Sem credentials, porque os tokens vão no header Authorization.',
+            },
+            {
+              title: 'Validação zod nas rotas restantes',
+              text: 'Registro, criação e renomeação de workspace, convite e troca de role passam por schemas zod, além das tarefas. Tipo errado responde 400, antes respondia 500.',
+            },
+            {
+              title: 'Limite de tentativas no login e no cadastro',
+              text: '10 tentativas com erro em 15 min, por instância. Logins com sucesso não gastam o limite.',
+            },
+            {
+              title: 'Cadastro fechado por variável',
+              text: 'Com REGISTRATION_ENABLED=false, POST /auth/register responde 403 e não cria usuário. A demo está com o cadastro fechado.',
+            },
+            {
+              title: 'Reset diário com trava no nome do banco',
+              text: 'O seed só roda em banco cujo nome termina em _demo. Um script confere isso antes do reset e nunca imprime a URL.',
+            },
           ],
           numbers: [
             {
-              value: '65',
-              label: 'testes de integração, sem mock do Prisma, rodando no CI com Node 20 e 22',
+              value: '118',
+              label: 'testes na API, a maior parte de integração contra PostgreSQL real e sem mock do Prisma',
               sourceLabel: 'README do Orkest, seção Testes',
               sourceHref: `${ORKEST}#testes`,
             },
             {
-              value: '4',
-              label: 'bugs encontrados pelos testes e corrigidos (validação, integridade e 500 em status inválido)',
+              value: '41',
+              label: 'testes no front, com Vitest, Testing Library e MSW',
+              sourceLabel: 'README do Orkest, seção Testes',
+              sourceHref: `${ORKEST}#testes`,
+            },
+            {
+              value: '5',
+              label: 'bugs encontrados pelos testes e corrigidos, entre eles um 401 de login que redirecionava a tela e apagava a mensagem de erro',
               sourceLabel: 'README do Orkest, seção Bugs encontrados pelos testes',
               sourceHref: `${ORKEST}#bugs-encontrados-pelos-testes`,
             },
@@ -352,12 +381,12 @@ export const pt: Messages = {
             },
           ],
           limitations: [
-            'Access e refresh tokens ficam no localStorage, então qualquer script da página pode lê-los.',
-            'Sem limite de tentativas de login.',
-            'O logout não revoga o access token, que vale até 15 minutos.',
-            'Validação com zod só nas tarefas. Registro, criação de workspace e convite de membros respondem 500 com tipo errado.',
+            'Access e refresh tokens ficam no localStorage, então qualquer script que rode na página pode lê-los.',
+            'O logout não revoga o access token, que vale por até 15 minutos.',
+            'O rate limit fica em memória, por instância. Com várias instâncias ativas, o limite efetivo é maior que 10 tentativas por 15 min.',
+            'Cold start do Neon: no plano gratuito, o banco entra em suspensão sem uso, e a primeira requisição depois de um período parado demora mais.',
             'Listagem de tarefas sem paginação.',
-            'O front não tem seletor de responsável nem tela de membros: esses fluxos existem só na API. O front também não tem testes automatizados.',
+            'O front não tem seletor de responsável nem tela de membros: esses fluxos existem só na API.',
           ],
         },
       },
